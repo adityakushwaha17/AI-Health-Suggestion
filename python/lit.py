@@ -7,11 +7,14 @@ from dotenv import load_dotenv
 from groq import Groq
 import os
 
+# Load environment variables
 load_dotenv()
 groq_api_key = os.getenv("GROQ_API_KEY")
 
+# Configure Streamlit page settings
 st.set_page_config(page_title="Health Details Form", page_icon="🩺", layout="centered", initial_sidebar_state="expanded")
 
+# Initialize session state for page navigation and data storage
 if "page" not in st.session_state:
     st.session_state.page = "Basic Details"
 if "data" not in st.session_state:
@@ -28,6 +31,9 @@ if "data" not in st.session_state:
     }
 
 def navigate_to_page():
+    """
+    Handles sidebar navigation and updates the current page in session state.
+    """
     st.session_state.page = st.sidebar.radio(
         "Navigate to:", 
         [
@@ -45,6 +51,9 @@ def navigate_to_page():
         st.session_state.page = 'AIAssistance'
 
 def main():
+    """
+    Main function to control the flow of the application based on the selected page.
+    """
     navigate_to_page()
     page = st.session_state.page
 
@@ -72,6 +81,10 @@ def main():
         assistantai()
 
 def basic_details():
+    """
+    Form to collect basic user details like Name, Age, Gender, Weight, and Height.
+    Calculates BMI if weight and height are provided.
+    """
     st.header("Basic Details")
     name = st.text_input("Name", value=st.session_state.data["Basic Details"].get("Name", ""))
     age = st.slider("Age", 0, 100, value=st.session_state.data["Basic Details"].get("Age", 25))
@@ -79,6 +92,7 @@ def basic_details():
     weight = st.number_input("Weight (kg)", min_value=0.0, value=st.session_state.data["Basic Details"].get("Weight", 0.0), step=0.1)
     height = st.number_input("Height (cm)", min_value=0.0, value=st.session_state.data["Basic Details"].get("Height", 0.0), step=0.1)
     
+    bmi = 0
     if weight > 0 and height > 0:
         bmi = weight / ((height / 100) ** 2)
         st.write(f"Your BMI is: {bmi:.2f}")
@@ -95,6 +109,9 @@ def basic_details():
         st.success("Basic Details saved successfully!")
 
 def lifestyle_habits():
+    """
+    Form to collect lifestyle habits such as smoking, alcohol consumption, caffeine intake, etc.
+    """
     st.header("Lifestyle & Habits")
     smoking = st.radio("Do you smoke?", ["Yes", "No"], index=["Yes", "No"].index(st.session_state.data["Lifestyle & Habits"].get("Smoking", "No")))
     alcohol = st.selectbox("Do you consume alcohol?", ["Never", "Occasionally", "Frequently"], index=["Never", "Occasionally", "Frequently"].index(st.session_state.data["Lifestyle & Habits"].get("Alcohol", "Never")))
@@ -116,6 +133,9 @@ def lifestyle_habits():
         st.success("Lifestyle & Habits saved successfully!")
 
 def health_conditions():
+    """
+    Form to collect existing health conditions, medications, allergies, and family history.
+    """
     st.header("Health Conditions & Medical History")
     existing_conditions = st.text_area("Do you have any existing health conditions? (e.g., diabetes, hypertension, etc.)", value=st.session_state.data["Health Conditions & Medical History"].get("Existing Conditions", ""))
     medications = st.text_area("Are you currently on any medication? (Please specify)", value=st.session_state.data["Health Conditions & Medical History"].get("Medications", ""))
@@ -132,6 +152,9 @@ def health_conditions():
         st.success("Health Conditions & Medical History saved successfully!")
 
 def dietary_preferences():
+    """
+    Form to collect dietary preferences and restrictions.
+    """
     st.header("Dietary Preferences & Restrictions")
     food_allergies = st.text_area("List any specific food allergies you have.", value=st.session_state.data["Dietary Preferences & Restrictions"].get("Food Allergies", ""))
     diet_restrictions = st.text_area("Do you follow any specific diet? (e.g., keto, gluten-free, vegan)", value=st.session_state.data["Dietary Preferences & Restrictions"].get("Diet Restrictions", ""))
@@ -148,6 +171,9 @@ def dietary_preferences():
         st.success("Dietary Preferences & Restrictions saved successfully!")
 
 def activity_fitness():
+    """
+    Form to collect activity levels and fitness goals.
+    """
     st.header("Activity & Fitness Goals")
     exercise_days = st.slider("How many days per week do you exercise?", 0, 7, value=st.session_state.data["Activity & Fitness Goals"].get("Exercise Days", 3))
     exercise_type = st.text_area("What type of physical activities do you engage in?", value=st.session_state.data["Activity & Fitness Goals"].get("Exercise Type", ""))
@@ -164,6 +190,9 @@ def activity_fitness():
         st.success("Activity & Fitness Goals saved successfully!")
 
 def sleep_recovery():
+    """
+    Form to collect sleep quality and recovery details.
+    """
     st.header("Sleep & Recovery")
     sleep_quality = st.radio("How would you rate the quality of your sleep?", ["Poor", "Fair", "Good", "Excellent"], index=["Poor", "Fair", "Good", "Excellent"].index(st.session_state.data["Sleep & Recovery"].get("Sleep Quality", "Good")))
     sleep_disorders = st.text_area("Do you have any sleep disorders? (e.g., insomnia, sleep apnea)", value=st.session_state.data["Sleep & Recovery"].get("Sleep Disorders", ""))
@@ -178,6 +207,9 @@ def sleep_recovery():
         st.success("Sleep & Recovery details saved successfully!")
 
 def hydration_nutrition():
+    """
+    Form to collect hydration and general nutrition details.
+    """
     st.header("Hydration & Nutrition Details")
     water_intake = st.number_input("How many liters of water do you drink daily?", min_value=0.0, value=st.session_state.data["Hydration & Nutrition Details"].get("Water Intake", 2.0), step=0.1)
     meals_per_day = st.slider("How many meals do you eat daily?", 1, 10, value=st.session_state.data["Hydration & Nutrition Details"].get("Meals Per Day", 3))
@@ -192,6 +224,9 @@ def hydration_nutrition():
         st.success("Hydration & Nutrition Details saved successfully!")
 
 def mental_emotional():
+    """
+    Form to collect mental and emotional wellbeing details.
+    """
     st.header("Mental & Emotional Wellbeing")
     mental_health_status = st.radio("How would you describe your mental health?", ["Poor", "Fair", "Good", "Excellent"], index=["Poor", "Fair", "Good", "Excellent"].index(st.session_state.data["Mental & Emotional Wellbeing"].get("Mental Health Status", "Good")))
     stress_management_techniques = st.text_area("What techniques do you use for stress management?", value=st.session_state.data["Mental & Emotional Wellbeing"].get("Stress Management Techniques", ""))
@@ -206,6 +241,9 @@ def mental_emotional():
         st.success("Mental & Emotional Wellbeing details saved successfully!")
 
 def personalized_goals():
+    """
+    Form to collect personalized health goals and timeline.
+    """
     st.header("Personalized Goals")
     personal_goals = st.text_area("What are your personalized health goals?", value=st.session_state.data["Personalized Goals"].get("Personal Goals", ""))
     timeline = st.text_input("What is your timeline for achieving these goals?", value=st.session_state.data["Personalized Goals"].get("Timeline", ""))
@@ -218,11 +256,17 @@ def personalized_goals():
         st.success("Personalized Goals saved successfully!")
 
 def calculate_bmi(weight, height):
+    """
+    Calculates BMI given weight (kg) and height (m).
+    """
     if height > 0:  
         return weight / (height ** 2)
     return 0
 
 def bmi_classification(bmi):
+    """
+    Classifies BMI into standard categories.
+    """
     if bmi < 18.5:
         return "Underweight"
     elif 18.5 <= bmi < 24.9:
@@ -233,6 +277,10 @@ def bmi_classification(bmi):
         return "Obesity"
 
 def analytics():
+    """
+    Displays analytics dashboard with BMI charts, weight status, macronutrient breakdown,
+    and water intake recommendations using Plotly.
+    """
     st.header("Analytics")
     weight = st.session_state.data["Basic Details"].get("Weight", 70)  
     height = st.session_state.data["Basic Details"].get("Height", 1.75)  
@@ -290,6 +338,10 @@ def analytics():
     st.plotly_chart(water_intake_fig)
 
 def assistantai():
+    """
+    AI HealthCare Assistant that uses Groq API to provide nutrition suggestions
+    based on the user's input data.
+    """
     st.header("AI HealthCare Assistant")
 
     client = Groq(api_key=groq_api_key)

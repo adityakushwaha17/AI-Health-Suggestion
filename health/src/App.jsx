@@ -8,11 +8,17 @@ import ReviewSection from './Review';
 import ContactUs from './Contactus';
 import Footer from './Footer';
 
+/**
+ * Main App component that structures the application layout.
+ * It uses React Router for navigation and includes various sections
+ * like Home, About, Reviews, and Contact.
+ */
 const App = () => {
   return (
     <Router>
       <div>
         <NavBar />
+        {/* Sections for single-page scrolling navigation */}
         <div id="home">
           <ContentSection />
         </div>
@@ -28,6 +34,8 @@ const App = () => {
         <div id="contact">
           <ContactUs />
         </div>
+        
+        {/* Define routes for pages that are not part of the single-page scroll */}
         <Routes>
           {/* Other routes if necessary */}
         </Routes>
